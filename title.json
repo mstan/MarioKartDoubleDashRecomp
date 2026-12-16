@@ -1,0 +1,44 @@
+{
+  "name": "Mario Kart: Double Dash!!",
+  "disc_id": "GM4E01",
+  "revision": 0,
+  "disc_number": 0,
+  "disc_size": 1459978240,
+  "disc_sha256": "dfdcb3cbdf95a7e7e3f390c78e5d578be65879a753f1fa1cf0a4c167496eab26",
+  "dol_sha256": "e96b8578451b9157e2b68fe5e918ebb572940c3ea54d6c8c7d45c24382bf12ae",
+  "apploader_sha256": "5a45b70e60a438f0b475fdd8007b9673b5b0158175758a72e024049caccad98b",
+  "rel_count": 0,
+  "application": {
+    "executable": "MarioKartDoubleDash",
+    "profile_name": "MarioKartDoubleDash",
+    "players": 4,
+    "native_fps": 60,
+    "internal_scale": 1,
+    "interpolation_fps": 60,
+    "widescreen": false,
+    "receipt": "integrated-title/build.json"
+  },
+  "build": {
+    "recipe": "function-native",
+    "selections": {
+      "firmware_cpu": "module"
+    },
+    "function_arguments": [
+      "function_native.pad_read",
+      "function_native.no_rel",
+      "function_native.no_rel",
+      "function_native.no_wait",
+      "function_native.no_wait",
+      "function_native.no_wait",
+      "function_native.thread_save",
+      "function_native.thread_rfi"
+    ]
+  },
+  "function_native": {
+    "pad_read": "0x800ED930",
+    "no_rel": 0,
+    "no_wait": 0,
+    "thread_save": "0x800EB5EC",
+    "thread_rfi": "0x800E7AEC"
+  }
+}
