@@ -4,6 +4,13 @@ This GameCube profile uses the US game disc (GM4E01, revision 0). The bonus
 disc has a different program. Select the original game image in the launcher
 and press Play. Keep the image available while playing.
 
+## Display settings
+
+In **Mods**, turn **Frame interpolation** off for native 60 fps or choose
+Display refresh, 120, 144, 165 or 240 fps. A new profile starts at 120 fps
+with 2× internal resolution and Fit to screen. Widening the window expands
+the race camera and the area where track objects are visible.
+
 ## Building from source
 
 Initialize the pinned submodules with `git submodule update --init --recursive`.

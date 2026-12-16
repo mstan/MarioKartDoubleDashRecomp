@@ -13,13 +13,25 @@
     "profile_name": "MarioKartDoubleDash",
     "players": 4,
     "native_fps": 60,
-    "internal_scale": 1,
-    "interpolation_fps": 60,
-    "widescreen": false,
+    "internal_scale": 2,
+    "interpolation_fps": 120,
+    "widescreen": true,
+    "mods": [
+      {
+        "id": "title.original-driver-shading",
+        "name": "Original driver shading",
+        "description": "Restore the darker race colors from the GameCube version. Leave off for brighter drivers."
+      }
+    ],
     "receipt": "integrated-title/build.json"
   },
   "build": {
     "recipe": "function-native",
+    "boot": "ipl",
+    "hooks": "runtime/hooks.py",
+    "sources": {
+      "DR_NATIVE_TITLE_HUD_SOURCE": "runtime/presentation.c"
+    },
     "selections": {
       "firmware_cpu": "module"
     },
@@ -35,6 +47,20 @@
     ]
   },
   "function_native": {
+    "perspective": "0x800AA218",
+    "frustum": "0x800AA17C",
+    "clip_init": "0x802B3190",
+    "clip_update": "0x802B3200",
+    "race_view": "0x801A11D8",
+    "kart_preview": "0x80167774",
+    "team_preview": "0x80167B54",
+    "movie_frame": "0x801B1B98",
+    "pane_draw": "0x80028E30",
+    "picture_draw": "0x8012C798",
+    "picture_self": "0x8002C908",
+    "picture_ex_self": "0x8004558C",
+    "picture_texcoords": "0x800455E8",
+    "set_kart_color_data": "0x801AF088",
     "pad_read": "0x800ED930",
     "no_rel": 0,
     "no_wait": 0,
