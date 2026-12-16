@@ -36,7 +36,8 @@ def after_dol(directory, profile, options):
     const u32 gm4_aspect = cpu->gpr[3] + 0x168;
     const u32 gm4_original = gm4_clip_aspect(cpu, gm4_aspect);""",
                                  "if (gm4_original) dr_native_store32(cpu, gm4_aspect, gm4_original, cpu->work);")
-    for name in ("perspective", "frustum", "race_view", "picture_texcoords"):
+    for name in ("perspective", "frustum", "race_view", "picture_texcoords",
+                 "opening_input", "title_input", "network_setup"):
         hooks[bindings[name]] = (f"""
     extern void gm4_{name}(DrNativeCpu *);
     gm4_{name}(cpu);""", "")

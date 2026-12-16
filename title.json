@@ -18,6 +18,11 @@
     "widescreen": true,
     "mods": [
       {
+        "id": "title.local-lan",
+        "name": "Local LAN",
+        "description": "Connect two GameCubes on this PC. Assign players 1 to 4 to the first window and 5 to 8 to the second."
+      },
+      {
         "id": "title.original-driver-shading",
         "name": "Original driver shading",
         "description": "Restore the darker race colors from the GameCube version. Leave off for brighter drivers."
@@ -47,6 +52,9 @@
     ]
   },
   "function_native": {
+    "opening_input": "0x801B0E84",
+    "title_input": "0x8012D8F0",
+    "network_setup": "0x801D7CE4",
     "perspective": "0x800AA218",
     "frustum": "0x800AA17C",
     "clip_init": "0x802B3190",

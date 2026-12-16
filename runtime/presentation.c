@@ -1,6 +1,56 @@
 // SPDX-License-Identifier: MIT
 #include "backend/native_function_abi.h"
 #include "gcnllr/native_ui_view.h"
+#include <stdlib.h>
+
+extern int gcnllr_link_autostart(int consume);
+
+void gm4_opening_input(DrNativeCpu *cpu) {
+    // MovieApp accepts Start once it has finished loading the next scene.
+    if (gcnllr_link_autostart(0) &&
+        dr_native_load32(cpu, cpu->gpr[3] + 0x14, cpu->work) == 2)
+        dr_native_store32(cpu, 0x803b442c, 0x1000, cpu->work);
+}
+
+// Use the same controls as Start, LAN Mode, Yes. Only press A in the
+// specific LAN confirmation dialog. Card and other prompts stay interactive.
+void gm4_title_input(DrNativeCpu *cpu) {
+    if (!gcnllr_link_autostart(0)) return;
+    const u32 scene = cpu->gpr[3];
+    const u32 state = dr_native_load32(cpu, scene + 0x15c, cpu->work);
+    const u32 trigger = 0x803b442c;
+    if (state == 1) {
+        dr_native_store32(cpu, trigger, 0x1000, cpu->work);
+    } else if (state == 4) {
+        const u32 menu = dr_native_load16(cpu, scene + 0x168, cpu->work);
+        if (!(menu & 0xff)) {
+            if (dr_native_load32(cpu, scene + 0x16c, cpu->work) != 1) return;
+            dr_native_store16(cpu, scene + 0x168, 0x0300, cpu->work);
+            dr_native_store32(cpu, 0x803b4440, 0, cpu->work);
+            dr_native_store32(cpu, trigger, 0x100, cpu->work);
+        } else if (menu == 0x0301) {
+            const u32 dialog = dr_native_load32(cpu, scene + 0x154, cpu->work);
+            if (dr_native_load32(cpu, dialog + 0x10, cpu->work) != 0x24 ||
+                dr_native_load32(cpu, dialog + 0x1c, cpu->work) != 1 ||
+                dr_native_load32(cpu, dialog + 0x14, cpu->work) != 2) return;
+            const u32 pad = dr_native_load32(cpu, 0x803527f8, cpu->work);
+            if (pad < 0x80000000 || pad >= 0x817fffc0) return;
+            dr_native_store32(cpu, dialog + 0x18, 0, cpu->work);
+            dr_native_store32(cpu, pad + 0x1c, 0x100, cpu->work);
+        }
+    } else if (state == 5 && dr_native_load32(cpu, scene + 0x164, cpu->work) == 8) {
+        gcnllr_link_autostart(1);
+    }
+}
+
+// A paired cable has no DHCP server. Choose the game's AutoIP path
+// directly. It still probes, assigns each address and discovers its peer.
+void gm4_network_setup(DrNativeCpu *cpu) {
+    const u32 state = cpu->gpr[3] + 0x96c;
+    if (dr_native_load32(cpu, state, cpu->work) == 2 &&
+        getenv("GCNLLR_LOCAL_PAIR"))
+        dr_native_store32(cpu, state, 4, cpu->work);
+}
 
 // GM4E uses the upper-left 608 by 448 pixels of a 640 by 480 EFB.
 static float expansion(void) {
