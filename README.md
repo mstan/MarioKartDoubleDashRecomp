@@ -1,7 +1,6 @@
 # Mario Kart: Double Dash!!
 
-Race on one GameCube or link two windows on the same Windows PC for up to
-eight local players.
+Play on one GameCube or link two on the same Windows PC for up to eight players.
 
 Download the [Windows build](https://github.com/mstan/MarioKartDoubleDashRecomp/releases/latest),
 extract the entire ZIP and open **MarioKartDoubleDash.exe**. Select your US
@@ -13,50 +12,105 @@ playing. The launcher accepts ISO, GCM, CISO and GCZ.
 
 ![Both GameCubes at the LAN Mode menu](docs/screenshots/double-dash-lan.png)
 
-**Local LAN** starts off. Leave it off for the standard one-window game.
-Turn it on in **Mods** to connect two virtual GameCubes on this PC. The
-connection uses the game's LAN mode and needs no physical Broadband
-Adapter. This release supports local play only.
+Turn on **Mods → Local LAN** and assign different devices to **P1** and
+**P5**. Players 1–4 use the first window and players 5–8 use the second.
+Each console gets its own monitor and audio settings. The link stays on
+this PC and needs no physical Broadband Adapter or internet connection.
 
-| Window | Controller row | Lead player |
-| --- | --- | --- |
-| GameCube 1 | Players 1–4 | Player 1 |
-| GameCube 2 | Players 5–8 | Player 5 |
-
-1. Assign the two lead players first. For two people, try the keyboard on
-   Player 1 and a gamepad on Player 5. Give each additional player a separate
-   controller. Fill each row from left to right. If **Play** is gray, hover
-   over it to see which player needs a controller.
-2. In **Mods → Local LAN**, choose a monitor and audio output for each
-   GameCube. Both start on **System default** for sound. Choose different
-   devices or set one to **None** to avoid hearing the race twice. The
-   launcher remembers each window's choices.
-3. Press **Play**. Both games enter LAN Mode automatically. When the game
-   reports two connected systems, press **Start**. If using the keyboard,
-   keep its window focused.
-4. Set **Screen Division** for the larger group. Use one view for a player
-   on each screen, two for two karts per screen, or four for three or four.
-   Confirm **OK!**, choose **Start Game** and select the number of karts
-   separately in each window. Press **A** on each side to enter.
+The v1.0.0 download supports this two-console setup. The source version
+adds a **Co-op** setting and shows port assignments when you hover over
+**GameCubes**. Player builds offer two consoles. Development builds also
+offer three to eight consoles, which can run below full speed.
 
 <details>
-<summary>Controller setup with Player 5 still unassigned</summary>
+<summary>Player and kart limits for all development layouts</summary>
 
-![Eight player tabs with only the keyboard assigned to Player 1 and Play disabled](docs/screenshots/controllers.png)
+| GameCubes | Solo karts per screen | Solo players total | Co-op karts per screen | Co-op players total |
+| ---: | ---: | ---: | ---: | ---: |
+| 2 | 4 | 8 | 2 | 8 |
+| 3 | 2 | 6 | 2 | 12 |
+| 4 | 2 | 8 | 2 | 16 |
+| 5 | 1 | 5 | 1 | 10 |
+| 6 | 1 | 6 | 1 | 12 |
+| 7 | 1 | 7 | 1 | 14 |
+| 8 | 1 | 8 | 1 | 16 |
+
+The [original LAN setup](https://www.gamingalexandria.com/gc/Mario%20Kart%20Double%20Dash/Mario%20Kart%20Double%20Dash%20-%20Cleartype.pdf#page=6)
+allows eight systems. [Nintendo's multiplayer overview](https://www.nintendo.co.jp/ngc/gm4j/01-4.html)
+lists eight solo players or 16 in Co-op. Four GameCubes let 16 people play
+on four split screens. Eight give each pair its own full screen. Running
+more windows increases the load on your PC.
+
+</details>
+
+### Setting up a source build
+
+1. **Assign controllers.** Start with port 1 on each GameCube and fill
+   ports in order. With Co-op on, assign ports 1 and 2 together for the
+   first kart, then 3 and 4 for a second kart where available. Use a
+   different controller for each player. One player can use the keyboard
+   with their window focused.
+2. **Check the tabs.** For example, **P5 GC2.1** means Player 5 uses
+   GameCube 2, port 1. With two consoles, P1 and P5 lead the two groups.
+   With four consoles and Co-op off, P1, P3, P5 and P7 lead. Changing
+   the layout keeps bindings by player number and remaps their ports.
+   Missing assignments appear by the tabs and when hovering over **Play**.
+3. **Choose outputs.** In Local LAN, select a monitor and audio output
+   for each window. Audio starts on **System default**. Use separate
+   speakers or set extra windows to **None** to avoid duplicate sound.
+   Windows sharing a monitor are arranged together.
+4. **Press Play.** Wait until the game reports the chosen number of
+   systems before pressing **Start**. The launcher sets the initial
+   Co-op and Screen Division values. Confirm **OK!**, choose **Start Game**
+   and select the number of karts on each console. Press **A** on each
+   screen to enter. Keep the in-game settings consistent with the ports
+   you assigned.
+
+<details>
+<summary>Development build with eight GameCubes and only Player 1 assigned</summary>
+
+![Sixteen Co-op ports with the missing controllers listed by GameCube and Play disabled](docs/screenshots/controllers.png)
 
 </details>
 
 The groups can be different sizes. The game uses the same screen division
-on both consoles, so the smaller group can have empty views. Here seven
+on all consoles, so smaller groups can have empty views. Here seven
 players share two 16:9 windows.
 
 | GameCube 1 · four karts | GameCube 2 · three karts |
 | --- | --- |
 | ![Four drivers on the first display](docs/screenshots/lan-four.png) | ![Three drivers and one unused view on the second display](docs/screenshots/lan-three.png) |
 
-GameCube 2 keeps its own controller settings and memory cards in the
-`GameCube2` profile folder. Its first launch copies the first console's
-enabled Slot A card if available. Subsequent saves stay separate.
+<details>
+<summary>Development screenshots with four and eight consoles</summary>
+
+### Four screens, eight karts
+
+In this Baby Park race, each GameCube has two co-op teams. The labels
+P1 to P4 on each screen are local controller ports. The large numbers
+identify the eight karts across the whole race.
+
+| GameCube 1 · Players 1–4 | GameCube 2 · Players 5–8 |
+| --- | --- |
+| ![Co-op karts 1 and 2](docs/screenshots/lan-coop-1.png) | ![Co-op karts 3 and 4](docs/screenshots/lan-coop-2.png) |
+| **GameCube 3 · Players 9–12** | **GameCube 4 · Players 13–16** |
+| ![Co-op karts 5 and 6](docs/screenshots/lan-coop-3.png) | ![Co-op karts 7 and 8](docs/screenshots/lan-coop-4.png) |
+
+### Eight screens, eight karts
+
+With eight GameCubes, each team gets a full screen. The eight-window setup
+can run well below full speed even at native resolution with interpolation
+off. For 16 players on one PC, try four split screens first.
+
+| LAN discovery | GameCube 8 |
+| --- | --- |
+| ![Eight GameCubes connected](docs/screenshots/lan-eight-systems.png) | ![One Co-op kart on the eighth screen](docs/screenshots/lan-eight-racing.png) |
+
+</details>
+
+Each additional console keeps a separate memory card in its own profile
+folder. On first use, it copies GameCube 1's enabled Slot A card if
+available. Subsequent saves stay separate.
 
 ## Display settings
 

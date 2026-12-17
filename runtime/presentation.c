@@ -43,7 +43,19 @@ void gm4_title_input(DrNativeCpu *cpu) {
     }
 }
 
-// A paired cable has no DHCP server. Choose the game's AutoIP path
+// Seed LANPlayInfo when the retail Select Mode screen reads the defaults.
+// The game still builds the menu, negotiates the match and handles entry.
+void gm4_lan_defaults(DrNativeCpu *cpu) {
+    if (cpu->gpr[3] != 0x803c6c40u || !getenv("GCNLLR_LOCAL_PAIR")) return;
+    const char *layout = getenv("GCNLLR_LAN_LAYOUT");
+    if (!layout || (layout[0]!='0' && layout[0]!='1') ||
+        (layout[1]!='1' && layout[1]!='2' && layout[1]!='4')) return;
+    const u32 division = layout[1]=='4' ? 2 : layout[1]=='2' ? 1 : 0;
+    dr_native_store8(cpu, cpu->gpr[3]+6, layout[0]-'0', cpu->work);
+    dr_native_store8(cpu, cpu->gpr[3]+7, division, cpu->work);
+}
+
+// The local link has no DHCP server. Choose the game's AutoIP path
 // directly. It still probes, assigns each address and discovers its peer.
 void gm4_network_setup(DrNativeCpu *cpu) {
     const u32 state = cpu->gpr[3] + 0x96c;

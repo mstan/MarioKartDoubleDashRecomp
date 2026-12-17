@@ -12,6 +12,8 @@
     "executable": "MarioKartDoubleDash",
     "profile_name": "MarioKartDoubleDash",
     "players": 4,
+    "lan_karts": 8,
+    "lan_public_consoles": 2,
     "native_fps": 60,
     "internal_scale": 2,
     "interpolation_fps": 120,
@@ -20,7 +22,7 @@
       {
         "id": "title.local-lan",
         "name": "Local LAN",
-        "description": "Connect two GameCubes on this PC. Assign players 1 to 4 to the first window and 5 to 8 to the second."
+        "description": "Link GameCubes on this PC. Race solo or share each kart with a partner. Hover over GameCubes for the controller layout."
       },
       {
         "id": "title.original-driver-shading",
@@ -54,6 +56,7 @@
   "function_native": {
     "opening_input": "0x801B0E84",
     "title_input": "0x8012D8F0",
+    "lan_defaults": "0x801E6A70",
     "network_setup": "0x801D7CE4",
     "perspective": "0x800AA218",
     "frustum": "0x800AA17C",
