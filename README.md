@@ -1,9 +1,15 @@
 # Mario Kart: Double Dash!!
 
+> [!WARNING]
+> **Early preview — playtesters wanted**
+>
+> This game boots and appears to run well, but hasn’t been tested from start to finish.
+>
+> We’re sharing the source to show what [gcnllr](https://github.com/mstan/gcnllr) can do and find early playtesters. Build from source or [join RAID](https://discord.gg/Ad9BwSzctP) to request a playtest build.
+
 Play on one GameCube or link two on the same Windows PC for up to eight players.
 
-Download the [Windows build](https://github.com/mstan/MarioKartDoubleDashRecomp/releases/latest),
-extract the entire ZIP and open **MarioKartDoubleDash.exe**. Select your US
+Extract your playtest ZIP and open **MarioKartDoubleDash.exe**. Select your US
 game disc image (GM4E01, revision 0) and matching GameCube IPL (`ipl.bin`).
 The bonus disc runs a different program. Keep the disc image available while
 playing. The launcher accepts ISO, GCM, CISO and GCZ.
@@ -17,7 +23,7 @@ Turn on **Mods → Local LAN** and assign different devices to **P1** and
 Each console gets its own monitor and audio settings. The link stays on
 this PC and needs no physical Broadband Adapter or internet connection.
 
-The v1.0.0 download supports this two-console setup. The source version
+Version 1.0.0 supports this two-console setup. The source version
 adds a **Co-op** setting and shows port assignments when you hover over
 **GameCubes**. Player builds offer two consoles. Development builds also
 offer three to eight consoles, which can run below full speed.
@@ -147,3 +153,13 @@ and checked against that DOL. No external symbol checkout is required.
 Original project files are MIT licensed. See the [engine notices](gcnllr/THIRD_PARTY.md)
 for the licenses applying to dependencies and combined binaries. Disc data,
 firmware and generated game code stay outside this repository.
+
+---
+
+<p align="center">
+  <sub><b>R.A.I.D. — Retro AI Development</b> · a Discord for AI-assisted retro reverse-engineering, decomp &amp; recomp</sub>
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/Ad9BwSzctP"><img src=".github/raid-discord.png" alt="Join the Retro AI Development (R.A.I.D.) Discord" width="200"></a>
+</p>
